@@ -13,13 +13,18 @@ namespace Cafe_Managment_System
 {
     public partial class Registration : Form
     {
-        SqlConnection connect = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\Shoikot\OneDrive\Documents\cafe.mdf;Integrated Security=True;Connect Timeout=30");
-
-        public object today { get; private set; }
-
+        string un, em, pass, conpass, gend, ag;
         public Registration()
         {
+            
             InitializeComponent();
+             un = username.Text;
+             em = email.Text;
+             pass = password.Text;
+             conpass = confirmpassword.Text;
+             gend = gender.Text;
+             ag = age.Text;
+
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -34,7 +39,7 @@ namespace Cafe_Managment_System
 
         private void register_signinbtn_Click(object sender, EventArgs e)
         {
-            Form1 loginForm = new Form1();
+            Login loginForm = new Login();
             loginForm.Show();
 
             this.Hide();
@@ -42,93 +47,40 @@ namespace Cafe_Managment_System
 
         private void register_showPass_CheckedChanged(object sender, EventArgs e)
         {
-            register_password.PasswordChar = register_showPass.Checked ? '\0' : '*';
-            register_cPassword.PasswordChar = register_showPass.Checked ? '\0' : '*';
-        }
-        public bool emptyFields()
-        {
-            if (register_username.Text == "" || register_password.Text == "" || register_cPassword.Text == "")
-            {
-                return true;
-            }
-            return false;
+            password.PasswordChar = register_showPass.Checked ? '\0' : '*';
+            confirmpassword.PasswordChar = register_showPass.Checked ? '\0' : '*';
         }
         private void register_signupbtn_Click(object sender, EventArgs e)
         {
-            if (emptyFields())
+            try
             {
-                                MessageBox.Show("Please fill in all fields.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            else
-            {
-                if (connect.State == ConnectionState.Closed) {
+                using (SqlConnection connection = DBConnect.Connect())
+                {
+                    string query = "INSERT INTO Users (UserName, Password, Email, Age, Gender, Role) " +
+                                   "VALUES ('" + username.Text + "', '" +
+                                   password.Text + "', '" +
+                                   email.Text + "', " +
+                                   age.Text + ", '" +
+                                   gender.Text + "', 'User')";
 
-                    try
-                    {
-                        connect.Open();
+                    connection.Open();
 
-                        string selectUsername = "SELECT * FROM Users WHERE username = @usern";
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.ExecuteNonQuery();
 
-                        using (SqlCommand checkUsername = new SqlCommand(selectUsername, connect))
-                        {
-                            checkUsername.Parameters.AddWithValue("@usern", register_username.Text.Trim());
-
-                            SqlDataAdapter adapter = new SqlDataAdapter(checkUsername);
-                            DataTable table = new DataTable();
-                            adapter.Fill(table);
-
-                            if (table.Rows.Count >= 1)
-                            {
-                                string usern = register_username.Text.Substring(0, 1).ToUpper() + register_username.Text.Substring(1);
-                                MessageBox.Show(usern + " is already taken", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            }
-                            else if (register_password.Text != register_cPassword.Text)
-                            {
-                                MessageBox.Show("Passwords do not match.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            }
-                            else if (register_password.Text.Length < 8)
-                            {
-                                MessageBox.Show("Password must be at least 8 characters long.", "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                            }
-                            else
-                            {
-                                string insertData = "INSERT INTO Users (username, password,profile_image,role,status,date_reg) " +
-                                    "VALUES (@usern, @pass, @image,@role,@status,@date)";
-
-                                using (SqlCommand cmd = new SqlCommand(insertData, connect))
-                                {
-                                    cmd.Parameters.AddWithValue("@usern", register_username.Text.Trim());
-                                    cmd.Parameters.AddWithValue("@pass", register_password.Text.Trim());
-                                    cmd.Parameters.AddWithValue("@image","");
-                                    cmd.Parameters.AddWithValue("@role", "Cashier");
-                                    cmd.Parameters.AddWithValue("@status", "Approval");
-                                    cmd.Parameters.AddWithValue("@date",DateTime.Now );
-
-                                    cmd.ExecuteNonQuery();
-                                    MessageBox.Show("Account created successfully!", "Information Message", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                                    Form1 loginForm = new Form1();
-                                    loginForm.Show();
-                                    this.Hide();
-                                }
-                            }
-
-                        }
-
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Connection failed:" + ex, "Error Message", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                    }
-                    finally
-                    {
-                        connect.Close();
-                    }
+                    MessageBox.Show("Registration successful!",
+                        "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-
-               
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Registration failed!\n" + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            this.Hide();
+            Login login = new Login();
+            login.Show();
 
         }
 

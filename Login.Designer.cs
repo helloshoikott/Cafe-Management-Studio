@@ -1,6 +1,6 @@
 ﻿namespace Cafe_Managment_System
 {
-    partial class Form1
+    partial class Login
     {
         /// <summary>
         /// Required designer variable.
@@ -28,12 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Login));
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
-            this.login_username = new System.Windows.Forms.TextBox();
-            this.login_password = new System.Windows.Forms.TextBox();
+            this.username = new System.Windows.Forms.TextBox();
+            this.password = new System.Windows.Forms.TextBox();
             this.login_btn = new System.Windows.Forms.Button();
             this.login_showPass = new System.Windows.Forms.CheckBox();
             this.panel1 = new System.Windows.Forms.Panel();
@@ -81,25 +81,27 @@
             this.label3.Size = new System.Drawing.Size(94, 22);
             this.label3.TabIndex = 3;
             this.label3.Text = "Password:";
+            this.label3.Click += new System.EventHandler(this.label3_Click);
             // 
-            // login_username
+            // username
             // 
-            this.login_username.BackColor = System.Drawing.Color.FloralWhite;
-            this.login_username.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.login_username.Location = new System.Drawing.Point(499, 141);
-            this.login_username.Name = "login_username";
-            this.login_username.Size = new System.Drawing.Size(218, 26);
-            this.login_username.TabIndex = 5;
+            this.username.BackColor = System.Drawing.Color.FloralWhite;
+            this.username.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.username.Location = new System.Drawing.Point(499, 141);
+            this.username.Name = "username";
+            this.username.Size = new System.Drawing.Size(218, 26);
+            this.username.TabIndex = 5;
             // 
-            // login_password
+            // password
             // 
-            this.login_password.BackColor = System.Drawing.Color.FloralWhite;
-            this.login_password.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
-            this.login_password.Location = new System.Drawing.Point(499, 211);
-            this.login_password.Name = "login_password";
-            this.login_password.PasswordChar = '*';
-            this.login_password.Size = new System.Drawing.Size(218, 26);
-            this.login_password.TabIndex = 6;
+            this.password.BackColor = System.Drawing.Color.FloralWhite;
+            this.password.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))));
+            this.password.Location = new System.Drawing.Point(499, 211);
+            this.password.Name = "password";
+            this.password.PasswordChar = '*';
+            this.password.Size = new System.Drawing.Size(218, 26);
+            this.password.TabIndex = 6;
+            this.password.TextChanged += new System.EventHandler(this.login_password_TextChanged);
             // 
             // login_btn
             // 
@@ -194,7 +196,7 @@
             this.close.Text = "X";
             this.close.Click += new System.EventHandler(this.close_Click);
             // 
-            // Form1
+            // Login
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -204,13 +206,13 @@
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.login_showPass);
             this.Controls.Add(this.login_btn);
-            this.Controls.Add(this.login_password);
-            this.Controls.Add(this.login_username);
+            this.Controls.Add(this.password);
+            this.Controls.Add(this.username);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label2);
             this.Controls.Add(this.label1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
-            this.Name = "Form1";
+            this.Name = "Login";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Sign In";
             this.Load += new System.EventHandler(this.Form1_Load);
@@ -226,8 +228,8 @@
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.TextBox login_username;
-        private System.Windows.Forms.TextBox login_password;
+        private System.Windows.Forms.TextBox username;
+        private System.Windows.Forms.TextBox password;
         private System.Windows.Forms.Button login_btn;
         private System.Windows.Forms.CheckBox login_showPass;
         private System.Windows.Forms.Panel panel1;
